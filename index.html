@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Budget Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="balance-card">
+            <div class="card-header">
+                <h3>Total Balance</h3>
+                <select id="currency-select" onchange="changeCurrency()">
+                    <option value="$">USD ($)</option>
+                    <option value="€">EUR (€)</option>
+                    <option value="₺">TRY (₺)</option>
+                </select>
+            </div>
+            <h1 id="total-balance">$0.00</h1>
+            <div class="card-stats">
+                <div class="stat-box income">
+                    <span class="stat-label">Income</span>
+                    <span id="total-income">+$0.00</span>
+                </div>
+                <div class="stat-box expense">
+                    <span class="stat-label">Expense</span>
+                    <span id="total-expense">-$0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h3>New Transaction</h3>
+                <form id="transaction-form" onsubmit="addTransaction(event)">
+                    <div class="type-selector">
+                        <button type="button" id="type-income" class="type-btn active" onclick="setTransactionType('income')">Income</button>
+                        <button type="button" id="type-expense" class="type-btn" onclick="setTransactionType('expense')">Expense</button>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="text">Description</label>
+                        <input type="text" id="text" placeholder="e.g., Grocery, Salary, Coffee" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" step="0.01" id="amount" placeholder="Enter amount" min="0.01" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <button type="submit" class="submit-btn">Add Transaction</button>
+                </form>
+            </div>
+
+            <div class="history-section">
+                <h3>History</h3>
+                <ul id="transaction-list" class="list">
+                    </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

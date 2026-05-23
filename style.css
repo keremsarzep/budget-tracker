@@ -1,0 +1,298 @@
+/* Önceki tüm stiller tamamen korunuyor, list-item ve altındaki elemanların düzeni için şunlar güncellendi/eklendi: */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: #09090b;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 650px;
+}
+
+.balance-card {
+    background: #18181b;
+    border: 1px solid #27272a;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    margin-bottom: 24px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.balance-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #a1a1aa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#currency-select {
+    background: transparent;
+    border: 1px solid #3f3f46;
+    color: #a1a1aa;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#currency-select:hover {
+    color: #ffffff;
+    border-color: #71717a;
+}
+
+#currency-select option {
+    background: #18181b;
+    color: #ffffff;
+}
+
+.balance-card h1 {
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.card-stats {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #27272a;
+    padding-top: 20px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #71717a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-box.income span:last-child {
+    color: #22c55e;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.stat-box.expense span:last-child {
+    color: #ef4444;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 600px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 16px;
+}
+
+.form-section, .history-section {
+    background: #18181b;
+    border: 1px solid #27272a;
+    padding: 24px;
+    border-radius: 16px;
+}
+
+.type-selector {
+    display: flex;
+    background: #27272a;
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.type-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #a1a1aa;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.type-btn#type-income.active {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.type-btn#type-expense.active {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    font-size: 13px;
+    color: #a1a1aa;
+}
+
+.input-group input {
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* Tarih input pencerelerindeki takvim ikonunu beyaz/gri tonlara uydurma */
+.input-group input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.input-group input:focus {
+    border-color: #007aff;
+}
+
+.submit-btn {
+    background: #007aff;
+    color: #ffffff;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    background: #0062cc;
+}
+
+.list {
+    list-style-type: none;
+    max-height: 340px; /* Yeni veri eklendiği için yüksekliği biraz artırdık */
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.list::-webkit-scrollbar {
+    width: 4px;
+}
+.list::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 4px;
+}
+
+/* List Item yapısını sütun (flex-direction: column) bazlı esnettik */
+.list-item {
+    background: #27272a;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+/* İsim ve miktarı yan yana tutan üst satır */
+.item-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 15px;
+}
+
+/* YENİ: Alt kısımdaki Tarih Etiketi Stili */
+.transaction-date {
+    font-size: 11px;
+    color: #71717a;
+    font-weight: 500;
+}
+
+.list-item.plus {
+    border-left: 4px solid #22c55e;
+}
+
+.list-item.minus {
+    border-left: 4px solid #ef4444;
+}
+
+.delete-btn {
+    background: #ef4444;
+    border: none;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0;
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: opacity 0.2s;
+}
+
+.list-item:hover .delete-btn {
+    opacity: 1;
+}
+
+.list-item:hover .item-info span {
+    opacity: 0; /* Silme butonu geldiğinde miktarın üst üste binmesini önler */
+}
