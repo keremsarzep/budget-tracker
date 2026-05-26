@@ -3,6 +3,7 @@ let transactions = localStorage.getItem('transactions') !== null ? localStorageT
 
 let currentCurrency = localStorage.getItem('currentCurrency') || '$';
 let selectedType = 'income';
+let editId = null; // YENİ: Düzenlenen elemanın ID'sini tutar (null ise yeni ekleme modundadır)
 
 const list = document.getElementById('transaction-list');
 const balance = document.getElementById('total-balance');
@@ -10,8 +11,10 @@ const incomeDisplay = document.getElementById('total-income');
 const expenseDisplay = document.getElementById('total-expense');
 const textInput = document.getElementById('text');
 const amountInput = document.getElementById('amount');
-const dateInput = document.getElementById('date'); // Yeni DOM Elementi
+const dateInput = document.getElementById('date');
 const currencySelect = document.getElementById('currency-select');
+const submitBtn = document.getElementById('submit-btn');
+const formTitle = document.getElementById('form-title');
 
 function changeCurrency() {
     currentCurrency = currencySelect.value;
@@ -26,11 +29,11 @@ function setTransactionType(type) {
     document.getElementById(`type-${type}`).classList.add('active');
 }
 
-function addTransaction(e) {
+// YENİ: Form gönderildiğinde mod kontrolü yapan ana fonksiyon
+function handleFormSubmit(e) {
     e.preventDefault();
 
     let amountValue = parseFloat(amountInput.value);
-
     if (textInput.value.trim() === '' || isNaN(amountValue) || amountValue <= 0) {
         alert('Please enter a valid description and amount.');
         return;
@@ -40,7 +43,6 @@ function addTransaction(e) {
         amountValue = -amountValue;
     }
 
-    // TARİH MANTIĞI: Kullanıcı tarih seçmediyse otomatik olarak BUGÜNÜN tarihini ata
     let transactionDate = dateInput.value;
     if (!transactionDate) {
         const today = new Date();
@@ -50,22 +52,38 @@ function addTransaction(e) {
         transactionDate = `${yyyy}-${mm}-${dd}`;
     }
 
-    const transaction = {
-        id: generateID(),
-        text: textInput.value,
-        amount: amountValue,
-        date: transactionDate // Nesneye tarihi ekledik
-    };
+    if (editId !== null) {
+        // --- DÜZENLEME MODU (UPDATE) ---
+        transactions = transactions.map(t => {
+            if (t.id === editId) {
+                return { id: editId, text: textInput.value, amount: amountValue, date: transactionDate };
+            }
+            return t;
+        });
+        
+        // Modu sıfırla ve arayüzü eski haline getir
+        editId = null;
+        submitBtn.innerText = "Add Transaction";
+        submitBtn.classList.remove('edit-mode');
+        formTitle.innerText = "New Transaction";
+    } else {
+        // --- YENİ EKLEME MODU (ADD) ---
+        const transaction = {
+            id: generateID(),
+            text: textInput.value,
+            amount: amountValue,
+            date: transactionDate
+        };
+        transactions.push(transaction);
+    }
 
-    transactions.push(transaction);
-    addTransactionDOM(transaction);
-    updateValues();
     updateLocalStorage();
+    init();
 
     // Formu temizle
     textInput.value = '';
     amountInput.value = '';
-    dateInput.value = ''; // Tarih alanını sıfırla
+    dateInput.value = '';
 }
 
 function generateID() {
@@ -79,20 +97,51 @@ function addTransactionDOM(transaction) {
     const item = document.createElement('li');
     item.classList.add('list-item', itemClass);
 
-    // Yeni HTML Yapısı: Üstte İsim-Miktar, Altta şık Tarih Etiketi
+    // Yan yana Edit ve Delete butonları eklendi
     item.innerHTML = `
         <div class="item-info">
             <strong>${transaction.text}</strong>
-            <span>${sign}${transaction.amount.toFixed(2)}${currentCurrency}</span>
+            <span>${sign}${Math.abs(transaction.amount).toFixed(2)}${currentCurrency}</span>
         </div>
         <div class="transaction-date">${formatDate(transaction.date)}</div>
-        <button class="delete-btn" onclick="removeTransaction(${transaction.id})">Delete</button>
+        <div class="action-btns">
+            <button class="edit-btn" onclick="startEdit(${transaction.id})">Edit</button>
+            <button class="delete-btn" onclick="removeTransaction(${transaction.id})">Delete</button>
+        </div>
     `;
 
     list.appendChild(item);
 }
 
-// Tarih formatını daha okunaklı yapan yardımcı fonksiyon (Örn: 2026-05-23 -> May 23, 2026)
+// YENİ: Bir elemanın "Edit" butonuna basıldığında değerleri forma dolduran fonksiyon
+function startEdit(id) {
+    const targetTransaction = transactions.find(t => t.id === id);
+    if (!targetTransaction) return;
+
+    // Global editId'yi eşitle (düzenleme moduna gir)
+    editId = id;
+
+    // Form alanlarını doldur
+    textInput.value = targetTransaction.text;
+    amountInput.value = Math.abs(targetTransaction.amount);
+    dateInput.value = targetTransaction.date;
+
+    // Gelir mi gider mi kontrol et ve selector'ı güncelle
+    if (targetTransaction.amount > 0) {
+        setTransactionType('income');
+    } else {
+        setTransactionType('expense');
+    }
+
+    // Form Başlığını ve Butonu "Update" moduna çek
+    formTitle.innerText = "Update Transaction";
+    submitBtn.innerText = "Update Transaction";
+    submitBtn.classList.add('edit-mode');
+
+    // Kullanıcının odağını yukarıdaki forma kaydır
+    textInput.focus();
+}
+
 function formatDate(dateString) {
     if (!dateString) return '';
     const options = { year: 'numeric', month: 'short', day: 'numeric' };
@@ -116,10 +165,17 @@ function updateValues() {
     const sign = total < 0 ? '-' : '';
     balance.innerText = `${sign}${currentCurrency}${Math.abs(total).toFixed(2)}`;
     incomeDisplay.innerText = `+${currentCurrency}${income}`;
-    expenseDisplay.innerText = `-$${expense}`;
+    expenseDisplay.innerText = `-${currentCurrency}${expense}`;
 }
 
 function removeTransaction(id) {
+    // Eğer o sırada düzenlenen eleman silindiyse modu sıfırla
+    if (editId === id) {
+        editId = null;
+        submitBtn.innerText = "Add Transaction";
+        submitBtn.classList.remove('edit-mode');
+        formTitle.innerText = "New Transaction";
+    }
     transactions = transactions.filter(t => t.id !== id);
     updateLocalStorage();
     init();

@@ -1,4 +1,4 @@
-/* Önceki tüm stiller tamamen korunuyor, list-item ve altındaki elemanların düzeni için şunlar güncellendi/eklendi: */
+/* Önceki tüm stiller tamamen korunuyor, buton düzeni için sadece şu kısım güncellendi: */
 
 * {
     margin: 0;
@@ -192,7 +192,6 @@ h3 {
     transition: border-color 0.2s;
 }
 
-/* Tarih input pencerelerindeki takvim ikonunu beyaz/gri tonlara uydurma */
 .input-group input[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
     cursor: pointer;
@@ -216,13 +215,21 @@ h3 {
     margin-top: 8px;
 }
 
+/* Edit modundayken buton rengini yeşile çeken dinamik sınıf */
+.submit-btn.edit-mode {
+    background: #22c55e;
+}
+.submit-btn.edit-mode:hover {
+    background: #16a34a;
+}
+
 .submit-btn:hover {
     background: #0062cc;
 }
 
 .list {
     list-style-type: none;
-    max-height: 340px; /* Yeni veri eklendiği için yüksekliği biraz artırdık */
+    max-height: 340px;
     overflow-y: auto;
     padding-right: 4px;
 }
@@ -235,7 +242,6 @@ h3 {
     border-radius: 4px;
 }
 
-/* List Item yapısını sütun (flex-direction: column) bazlı esnettik */
 .list-item {
     background: #27272a;
     display: flex;
@@ -249,15 +255,14 @@ h3 {
     transition: transform 0.2s;
 }
 
-/* İsim ve miktarı yan yana tutan üst satır */
 .item-info {
     display: flex;
     justify-content: space-between;
     width: 100%;
     font-size: 15px;
+    transition: opacity 0.2s;
 }
 
-/* YENİ: Alt kısımdaki Tarih Etiketi Stili */
 .transaction-date {
     font-size: 11px;
     color: #71717a;
@@ -272,8 +277,28 @@ h3 {
     border-left: 4px solid #ef4444;
 }
 
-.delete-btn {
-    background: #ef4444;
+/* YENİ: Buton Kapsayıcısı Grubu */
+.action-btns {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.list-item:hover .action-btns {
+    opacity: 1;
+}
+
+.list-item:hover .item-info span {
+    opacity: 0; /* Butonlar açılınca paranın üst üste binmesini önler */
+}
+
+/* Buton Tasarımları */
+.edit-btn, .delete-btn {
     border: none;
     color: #ffffff;
     font-size: 11px;
@@ -281,18 +306,9 @@ h3 {
     padding: 4px 8px;
     border-radius: 4px;
     cursor: pointer;
-    opacity: 0;
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: opacity 0.2s;
 }
 
-.list-item:hover .delete-btn {
-    opacity: 1;
-}
-
-.list-item:hover .item-info span {
-    opacity: 0; /* Silme butonu geldiğinde miktarın üst üste binmesini önler */
-}
+.edit-btn { background: #007aff; }
+.edit-btn:hover { background: #0056b3; }
+.delete-btn { background: #ef4444; }
+.delete-btn:hover { background: #dc2626; }
